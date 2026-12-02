@@ -26,12 +26,13 @@
 
   /* ---------- Isı: yukarıda sıcak, aşağıda soğuk ---------- */
   var ust = $(".ust");
-  var bekliyor = false;
+  var bekliyor = false, sonIsi = -1;
   function kaydirma() {
     bekliyor = false;
     var h = document.documentElement.scrollHeight - window.innerHeight;
     var p = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
-    kok.style.setProperty("--isi", (1 - p).toFixed(3));
+    var isi = Math.round((1 - p) * 20) / 20;
+    if (isi !== sonIsi) { sonIsi = isi; kok.style.setProperty("--isi", isi); }
     if (ust) ust.classList.toggle("kaydi", window.scrollY > 30);
   }
   window.addEventListener("scroll", function () { if (!bekliyor) { bekliyor = true; requestAnimationFrame(kaydirma); } }, { passive: true });
@@ -55,17 +56,6 @@
     });
     el.addEventListener("pointerleave", function () { el.style.removeProperty("--mx"); el.style.removeProperty("--my"); });
   }
-  /* Telefonda: telefonu eğdikçe cam parlar */
-  if (!ince && !azHareket) {
-    window.addEventListener("deviceorientation", function (e) {
-      if (e.gamma == null) return;
-      var x = 50 + Math.max(-40, Math.min(40, e.gamma)) * 1.4;
-      var y = 20 + Math.max(-40, Math.min(40, (e.beta || 45) - 45)) * 1.2;
-      kok.style.setProperty("--gx", x.toFixed(1) + "%");
-      kok.style.setProperty("--gy", y.toFixed(1) + "%");
-    }, { passive: true });
-  }
-
   /* ---------- Kart eğilmesi ---------- */
   function egimBagla(el) {
     if (!ince || azHareket || el.dataset.egim) return;
@@ -81,7 +71,7 @@
   /* ---------- Kaydırınca belirme ---------- */
   var gozcu = "IntersectionObserver" in window ? new IntersectionObserver(function (girdiler) {
     girdiler.forEach(function (g) { if (g.isIntersecting) { g.target.classList.add("gorundu"); gozcu.unobserve(g.target); } });
-  }, { rootMargin: "0px 0px -8% 0px", threshold: .08 }) : null;
+  }, { rootMargin: "0px 0px 12% 0px", threshold: 0 }) : null;
   function belirt(el) { if (gozcu) gozcu.observe(el); else el.classList.add("gorundu"); }
 
   function hazirla(kapsam) {
@@ -244,7 +234,7 @@
 
   /* ---------- Ürün kartları ---------- */
   function kartHTML(u, i, tiklanir) {
-    var gorsel = '<img src="' + GORSEL + u.gorsel + '" alt="' + kacis(u.ad) + '" loading="lazy" width="800" height="800">';
+    var gorsel = '<img src="' + GORSEL + u.gorsel + '" alt="' + kacis(u.ad) + '" loading="lazy" decoding="async" width="800" height="800">';
     var ac = tiklanir ? 'button type="button" class="kart-gorsel" data-urun="' + u.id + '" aria-label="' + kacis(u.ad) + ' detayları"' : 'a class="kart-gorsel" href="magaza.html#urun=' + u.id + '"';
     var kapa = tiklanir ? "button" : "a";
     return '<article class="kart cam goster" style="--gecikme:' + (i % 4 * .07).toFixed(2) + 's">' +
@@ -256,7 +246,7 @@
   var BICIM = ["uzun", "kare", "genis", "kare", "uzun", "genis"];
   function parcaHTML(u, i) {
     return '<button type="button" class="parca cam goster ' + BICIM[i % BICIM.length] + '" data-urun="' + u.id + '" style="--gecikme:' + (i % 3 * .08).toFixed(2) + 's">' +
-      '<span class="kart-gorsel"><img src="' + GORSEL + u.gorsel + '" alt="' + kacis(u.ad) + '" loading="lazy" width="800" height="800"></span>' +
+      '<span class="kart-gorsel"><img src="' + GORSEL + u.gorsel + '" alt="' + kacis(u.ad) + '" loading="lazy" decoding="async" width="800" height="800"></span>' +
       '<span class="parca-yazi"><b>' + kacis(u.ad) + '</b><span>' + K[u.kategori] + '</span></span></button>';
   }
 
@@ -320,7 +310,7 @@
     else {
       try { sessionStorage.setItem("dg-acilis", "1"); } catch (e) {}
       acilis.addEventListener("click", bitir);
-      setTimeout(bitir, 2900);
+      setTimeout(bitir, 1900);
     }
   }
 })();

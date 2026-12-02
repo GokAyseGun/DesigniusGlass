@@ -57,12 +57,12 @@ p { margin: 0; }
 
 /* ---------- Erimiş cam arka plan ---------- */
 .eriyik { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
-.eriyik .grup { position: absolute; inset: 0; transition: opacity .6s linear; }
+.eriyik .grup { position: absolute; inset: 0; transition: opacity .6s linear; will-change: opacity; }
 .eriyik .sicak { opacity: calc(var(--isi) * .95); }
 .eriyik .soguk { opacity: calc(.25 + (1 - var(--isi)) * .75); }
 .leke {
   position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%;
-  mix-blend-mode: screen; will-change: transform;
+  will-change: transform;
   animation: suzul 26s ease-in-out infinite alternate;
 }
 .l1 { background: radial-gradient(circle, rgba(232,150,47,.55), transparent 62%); left: -22vmax; top: -24vmax; }
@@ -207,7 +207,7 @@ main { display: block; }
 .hero .dugmeler { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 .hero-sahne { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
 .hero-mercek { position: absolute; inset: 6%; --r: 50%; border-radius: 50%; }
-.hero-isik { position: absolute; inset: 18%; border-radius: 50%; background: radial-gradient(circle, rgba(246,204,122,.55), rgba(232,150,47,.2) 45%, transparent 70%); filter: blur(10px); animation: nabiz 5s ease-in-out infinite; }
+.hero-isik { position: absolute; inset: 12%; border-radius: 50%; background: radial-gradient(circle, rgba(246,204,122,.5), rgba(232,150,47,.18) 42%, transparent 70%); animation: nabiz 5s ease-in-out infinite; }
 @keyframes nabiz { 50% { transform: scale(1.12); opacity: .75; } }
 .hero-isaret { position: relative; width: 46%; animation: yuz 7s ease-in-out infinite; filter: drop-shadow(0 24px 40px rgba(0,0,0,.45)); }
 @keyframes yuz { 50% { transform: translateY(-14px) rotate(-1.5deg); } }
@@ -239,7 +239,7 @@ main { display: block; }
 /* ---------- Ürün kartları ---------- */
 .izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: clamp(14px, 2vw, 22px); }
 @media (max-width: 600px) { .izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.kart { padding: 10px; display: flex; flex-direction: column; transform-style: preserve-3d; transition: transform .5s var(--gecis); }
+.kart { padding: 10px; display: flex; flex-direction: column; transition: transform .5s var(--gecis); }
 .kart-gorsel { position: relative; display: block; width: 100%; border-radius: calc(var(--r) - 8px); overflow: hidden; aspect-ratio: 1; background: #12151C; }
 .kart-gorsel img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--gecis); }
 .kart:hover .kart-gorsel img { transform: scale(1.06); }
@@ -435,12 +435,12 @@ a.kanal:hover { transform: translateY(-4px); }
 .acilis.bitti { opacity: 0; visibility: hidden; }
 .acilis-ic { display: grid; justify-items: center; gap: 22px; }
 .acilis svg { width: 120px; overflow: visible; }
-.acilis .alev-cizgi { fill: none; stroke: var(--kehribar-acik); stroke-width: 1.6; stroke-dasharray: 420; stroke-dashoffset: 420; animation: ciz 1.2s .1s ease forwards; }
-.acilis .alev-dolgu { opacity: 0; animation: belir .7s 1s ease forwards; }
-.acilis .sis { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation: sis .5s 1.45s var(--gecis) forwards; }
-.acilis .sis2 { transform-origin: right center; animation-delay: 1.55s; }
-.acilis .bnc { transform-box: fill-box; transform-origin: center; transform: scale(0); animation: bnc .5s 1.8s var(--gecis) forwards; }
-.acilis-yazi { font-family: "Syne", sans-serif; font-weight: 700; font-size: 22px; letter-spacing: .3em; padding-left: .3em; opacity: 0; transform: translateY(8px); animation: yukari .6s 1.9s ease forwards; }
+.acilis .alev-cizgi { fill: none; stroke: var(--kehribar-acik); stroke-width: 1.6; stroke-dasharray: 420; stroke-dashoffset: 420; animation: ciz .9s .05s ease forwards; }
+.acilis .alev-dolgu { opacity: 0; animation: belir .45s .7s ease forwards; }
+.acilis .sis { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation: sis .35s .95s var(--gecis) forwards; }
+.acilis .sis2 { transform-origin: right center; animation-delay: 1.02s; }
+.acilis .bnc { transform-box: fill-box; transform-origin: center; transform: scale(0); animation: bnc .4s 1.15s var(--gecis) forwards; }
+.acilis-yazi { font-family: "Syne", sans-serif; font-weight: 700; font-size: 22px; letter-spacing: .3em; padding-left: .3em; opacity: 0; transform: translateY(8px); animation: yukari .45s 1.2s ease forwards; }
 .acilis-yazi small { display: block; text-align: center; font-weight: 500; font-size: 11px; letter-spacing: .6em; color: var(--buz); margin-top: 6px; }
 @keyframes ciz { to { stroke-dashoffset: 0; } }
 @keyframes belir { to { opacity: 1; } }
@@ -449,9 +449,26 @@ a.kanal:hover { transform: translateY(-4px); }
 @keyframes yukari { to { opacity: 1; transform: none; } }
 
 /* ---------- Kaydırınca beliren ---------- */
-.goster { opacity: 0; transform: translateY(28px); filter: blur(10px); transition: opacity .9s var(--gecis), transform .9s var(--gecis), filter .9s var(--gecis); transition-delay: var(--gecikme, 0s); }
+.goster { opacity: 0; transform: translateY(22px); filter: blur(8px); transition: opacity .6s var(--gecis), transform .6s var(--gecis), filter .6s var(--gecis); transition-delay: var(--gecikme, 0s); }
 .goster.gorundu { opacity: 1; transform: none; filter: none; }
 @media (max-width: 720px) { .goster { filter: none; } }
+
+/* ---------- Hafif mod: telefonlar ve zayıf cihazlar ----------
+   Gerçek bulanıklık (backdrop-filter) sadece üst menüde ve açılan pencerelerde kalır;
+   kartlar aynı görünen ama çok daha ucuz "boyalı cam" olur. Arka plan durgunlaşır. */
+.bolum { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+.hafif .leke { animation: none; will-change: auto; }
+.hafif .eriyik::after { background: radial-gradient(ellipse at 50% 40%, transparent 40%, rgba(11,13,18,.75) 100%); }
+.hafif .cam:not(.ust-cam):not(.liste-panel):not(.pencere):not(.bildirim) {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  background: linear-gradient(145deg, rgba(58,64,80,.55), rgba(30,34,45,.6) 55%, rgba(36,40,52,.62));
+}
+.hafif .menu.cam { background: #181B24; }
+.hafif .hero-mercek { background: radial-gradient(circle at 35% 25%, rgba(255,255,255,.14), rgba(255,255,255,.04) 60%); }
+.hafif .goster { filter: none; transform: translateY(14px); transition-duration: .45s; transition-delay: 0s; }
+.hafif .hero-isik, .hafif .hero-isaret { animation: none; }
+.hafif .hero-isaret { filter: none; }
+.hafif .kart, .hafif .kanal { transition: none; }
 
 /* ---------- Hareketi azalt ---------- */
 @media (prefers-reduced-motion: reduce) {
